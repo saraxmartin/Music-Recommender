@@ -1,0 +1,195 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[latin1]{inputenc}
+\setlength{\parskip}{10pt} % Adjust the value as needed
+\setlength{\parindent}{0pt} % Optionally remove paragraph indentation
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{subcaption}
+
+
+\title{\vspace*{-2cm}\huge REPORT DATA PROJECT \\[15pt] \large MUSIC RECOMMENDER}
+\author{ Sara Martin, Meritxell Carvajal and Lara Rodriguez}
+\date{28/05/2023}
+
+\begin{document}
+\maketitle
+
+\section*{1. Introduction}
+
+The aim of this project is to show what we have learnt during the course and also to discover some new aspects, such as to determinate libraries and functions and to get the results that we desire. This research and analysis requires working all together so that we will get a project which will have some influence and ideas based on each of us. For developing this project we are going to take into account what we have learnt during our data engineering lessons. 
+For instance: correlation, clustering with K-means, outliers, PCA, KNN, ... For doing so, we have had to apply and broaden our knowledge in programming while using: python3, packages as numpy, Pandas, SciPy, scikit-learn, MatplotLib, Jupyter, and LaTex. 
+
+
+\section*{2. Brainstorm}
+
+In this section of the report we will explain how we organised and what were our first ideas of how our project would work.
+
+Firstly, we decided to work with the following dataset: Students Performance Prediction. At the beginning we wanted a dataset which could be of interest to us and the class (so the presentation would catch our classmate’s interest). Moreover, we tried to find something that would have some influence on ourselves. We were interested in how different factors can affect and condition our school performance, so our aim was to better understand how we could improve our grades and daily routine. Our idea on how to structure the project was analysing the 3 school subjects our dataset included based on the different variables: gender, ethnicity, type of diet, etc. Which ethnicities obtain better results? Does gender influence school performance? Does the type of diet affect students' results?
+
+However, after considering the fact that the data of this dataset was not real, we were afraid that the conclusions were not reliable enough. That is why we decided to change our topic. After talking about our own interests and likings, we found out that we have one in common: music. Therefore, from that point we tried to search for a dataset that made us curious about. 
+
+Finally we found one: Music Recommender. Why have we chosen this dataset? In this data set there was a lot to work with: variables that relied on technical musical information and others that were less numeric, such as song titles, singers, the year they were released… It also contained a lot of data, so our results would be complete and accurate.
+
+\section*{3. Main focus}
+
+Our main focus is to try to determine how some variables of the music area influence a person's liking: valence, year, acousticness, danceability, duration, energy, explicit, instrumentalness, key, liveness, loudness, mode, popularity, speechiness, tempo. We also want to create a Music Recommender that, based on the variables shown before, is able to give accurate recommendations.
+\vspace*{1.9cm}
+
+\section*{4. Objectives}
+
+\begin{itemize}[itempsep=5]
+  
+  \item Achieve learning how to work with data and analyse it.
+  \item Discover some new knowledge about the theme chosen.
+  \item Apply those variables learnt in a recommender system.
+  \item Learn how to use LaTex.
+  \item To study and do a visualisation of the music trends during the years.  How have the characteristics of the songs changed over the years? Is this change related to the genres and the trends?
+  \item Make a recommender, which will recommend X songs based on input songs or a random playlist.
+  \item Learning to work with Spotipy and the dataset of Spotify.
+
+\end{itemize}
+
+\section*{5. Project development}
+
+Regarding the development of the project, referring to the code, we have divided it in two parts: we have first studied some important variables of music and then we developed the music recommender system code. 
+
+\subsection*{5.1. Studying variables}
+
+For this part of the project we are going to use some ".csv" files that contain all information used. We work with approx. 3000 rows of information (from "data.csv"), of type genre. Besides, each of them was classified based on: valence, year, acousticness, danceability, $\text{duration\_ms}$, energy, explicit, instrumentalness, key, liveness, loudness, mode, popularity, speechiness, tempo.
+
+It is important to comment that some of the variables (tempo and loudness), have a different graphic than the rest in some cases. The reason for that is, that in general, the results are normalised values from 0 to 1. But these two have negative values or values up to 150. So we decided to separate them.
+Before talking about some relevant aspects of the data analysis, let’s define each characteristic:
+\begin{itemize}[label=-, itemsep=5pt]
+
+    \item Valence: describe how positive and cheerful the track of a song is.
+    \item Year: when it was produced and published.
+    \item Acousticness: it grades the electrical amplification of a song (from.0 (no amplification) to 1 (very amplificated)).
+
+    \item Danceability The value determines the facility that a person could have to dance a determined song during the time it is reproduced.
+    \item Duration: how long a song is.
+    \item Energy: an energetic song is defined by being loud, fast and noisy.
+    \item Explicit: are those songs whose lyrics are considered violent, offensive or sexual.
+    \item Instrumentalness: is defined from 0 to 1, being 0 a high probability of having lots of vocals and 1 having less.
+    \item Key: the note that the song is centred around, the tonic (the different notes have a number associated, that is why we can extract data from them).
+    \item Liveness: detects the presence of the audience in the recording of the song.
+    \item Loudness: subjective perception of the pressure of the sound.
+    \item Mode: is the vocabulary of a melody; it indicates which notes can be used and their importance.
+    \item Popularity:  those songs that have a huge appeal and impact in the audience.
+    \item Speechiness: whether there exists some spoken words in the song track.
+    \item Tempo: speed of the piece of music.
+    
+\end{itemize}
+
+After knowing each of them, let's make some important remarks over the analysis. We decided to make the plots based on the information obtained between 1920’s and 2020’s. It is important to know that we did not need to classify, scrub or clean our data as all of it was already prepared to be used.
+
+Now let’s see which kind of data structures we use and why. 
+
+Firstly, bar plot to represent the quantity of music produced every decade. We can deduce that music has become a more and more enriching field, not only in terms of money and fame but also in the importance that has obtained within the society.
+
+Secondly, some scatter plots, comparing different variables or only showing how each one has evolved during the years. 
+
+Thirdly, more bar plots. This time comparing the different variables between having chosen their values over more than a century or considering the values of the top then genres. With this comparison we can subtract some more information regarding people’s preferences. 
+
+Fourthly, we have some boxplot that considers how a song has become popular depending on its explicitness. We have two boxes as the data is divided by the mode 0 or 1. Which we have understood indicates 0 if the synthesiser is stereo or 1 if it is mono. Then we work with a three dimensional scatter plot to represent the dependence of some variables. 
+
+And, lastly, it is relevant to know that we computed some operations as neighbours or conditional probabilities.
+
+
+\subsection*{5.2. Music recommender}
+
+Analysing the data from the visualisations made before, it is clear that similar genres will sound similar and will come from similar time periods, and the same thing for songs. Therefore, we could use this information to build a recommender system by taking the data points of the songs an user has listened to and recommend songs corresponding to near data points. 
+\vspace{0.1cm}
+To make this "recommender" we have used Spotipy, which is a Python library connected to the Spotify Web API, which makes it simple to get data from the Spotify's catalogue. For this recommender to work it is needed to create an app on the Spotify Developer's page to obtain a Client ID and a secret key. In our code we have used a client created with one of our Spotify accounts. However, the code can be modified to personalise the program for any other client account by copying and pasting the Client ID and the secret key in each corresponding variable.
+
+We have also based our code on examples from similar algorithms, since music recommenders already exist. However, these other algorithms were not similar to the idea we wanted to do. We wanted that you could introduce a playlist ID and get recommendations based on that playlist, whereas other recommenders you needed to write manually the songs you wanted similar recommendations to. 
+
+Knowing that, we made two ways you can get recommendations: The first one is by getting a playlist ID and saving that ID on a variable (which can also be modified as wished) and therefore you get a bunch of songs similar to the ones in your playlist. In our project we have included a classical music playlist as a default, so we have confirmed it gives more songs of that genre and other similar genres. The other way is manually writing the songs you want to get similar recommendations to, only including the name (it is case sensitive) and the year it was released.
+
+To find similar songs, our algorithm gets data from the different characteristics we have explored before (valence, acousticness, danceability, ...) and gets the most similar songs from the Spotify dataset. Once it has all the songs, we show them by getting the album images (also from the Spotify dataset) and display them with their names underneath. 
+\vspace{2.6cm}
+
+
+\section*{6. Problems and self-criticism}
+
+Even though our project is pretty complete, we also wanted to include a reflection on how music can influence a person’s mood by studying the different variables and linking it to specific emotions. However, we realised by looking at scientific sources about psychology and emotion that even though music can influence mood, it relies on other personal variables we have no data on. So we decided we wouldn't do it since we wouldn't get realistic conclusions.
+
+Furthermore, one of our main areas of investigation was to determine how some variables of the music influence a person's liking, but we couldn't give a straight answer to it since, again, it involves other factors that aren't technical. Also, with the data we had we could see how the population’s liking had changed but we can't really claim the reasons of the evolution going one way or the other, since it depends on personal, historical and other factors that were out of reach for our study.
+
+\section*{7. Results and predictions}
+
+First of all let's talk about some results obtained while studying the variables:
+
+If we look at the following correlation map (Figure 1) we can observe how much variables are related to each other.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[scale=0.6]{corrheadmap.png}
+  \caption{Correlation heatmap between variables.}
+  \label{fig:corrheadmap}
+\end{figure}
+
+Also, by looking at the graphic where all variables are represented by the pass of time (Figure 2) we can say that people have become more interested in the meaning of the song. As acousticness has highly decreased so more words are used in a song. Moreover, the energy in songs has increased so it does danceability. However, instrumentalness has  reduced its value by the time, so vocals have gained recognition.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{graphicyears.png}
+  \caption{Change of music characteristics over time.}
+  \label{fig:graphicyears}
+\end{figure}
+
+If we look at the following bar plots (Figure 3) we can deduce that:
+
+Firstly, as we saw the low level of acousticness is seen also in the values obtained by the top 10 genres compared to all the values. Moreover some other variables change as we predicted.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.4\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{pic1.png}
+    \caption{Mean values - top 10 genres}
+    \label{fig:pic1}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.4\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{pic2.png}
+    \caption{Mean values - all genres}
+    \label{fig:pic2}
+  \end{subfigure}
+  \caption{Comparison of mean values.}
+  \label{fig:images_side_by_side}
+\end{figure}
+
+
+We believe that in the future people will take more into consideration the meaning of a song and the energy that it transmits besides the danceability. Music has always been a way out from all our issues, so it is normal that by the pass of time while life's conditions change also likings do so.
+
+Now let us show how the results obtained by our recommender are influenced by the user liking:
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{playlist.jpeg}
+    \caption{Recommendations based on a playlist.}
+    \label{fig:playlist}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{list.jpeg}
+    \caption{Recommendations through a list of songs.}
+    \label{fig:list}
+  \end{minipage}
+\end{figure}
+
+
+\section*{8. Conclusions}
+
+While doing this project we were able to bring into practise almost all what we learnt during the semester. We have tried to see which concept could be relevant to obtain our "recommender" and have put it into practice by using all kinds of coding and analytic programs and resources. Besides, we have been able to enjoy this data work by choosing an area that was of interest for the three of us. We have been able to make choices together and create a captivating research. Each of us has been able to develop the project in any way she wants. We were very supportive to make any change that could make our work better. We all really enjoy building up this design and hope that whoever wants to use it, can do it without any restriction.  
+
+
+\end{document}
